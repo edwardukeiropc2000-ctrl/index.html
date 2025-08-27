@@ -1,0 +1,359 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa Física en Redes de Datos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #3498db;
+            margin: 25px 0 15px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin: 20px 0 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            width: 100%;
+            max-width: 380px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: #3498db;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f1f1;
+        }
+        
+        .card-content {
+            color: #555;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .card-content li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .card-content li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        .comparison-table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .conclusion {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .highlight {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .icon {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Capa Física en Redes de Datos</h1>
+            <p class="subtitle">Comprendiendo el propósito, estándares, rendimiento y limitaciones de la capa física del modelo OSI</p>
+        </header>
+        
+        <section>
+            <h2>¿Cuál es el propósito de la capa física?</h2>
+            <p>La <span class="highlight">capa física (Capa 1 del modelo OSI)</span> tiene como función principal transmitir el flujo de bits sin procesar a través del medio físico. Se encarga de la conexión física entre dispositivos, definiendo características como:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="icon">🔌</div>
+                    <h3 class="card-title">Medios y Conectores</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Especifica cables (cobre, fibra)</li>
+                            <li>Define conectores (RJ-45, LC, SC)</li>
+                            <li>Establece interfaces físicas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">📶</div>
+                    <h3 class="card-title">Representación de Bits</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Traduce bits (0 y 1) a señales</li>
+                            <li>Señales eléctricas, ópticas o RF</li>
+                            <li>Maneja la sincronización</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">📊</div>
+                    <h3 class="card-title">Transmisión de Datos</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Define velocidad (bps, Mbps, Gbps)</li>
+                            <li>Controla topología de red</li>
+                            <li>Gestiona modo de transmisión</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Áreas funcionales de los estándares de capa física</h2>
+            <p>Los estándares (IEEE, TIA/EIA, ISO) cubren cuatro áreas principales:</p>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Área</th>
+                    <th>Descripción</th>
+                    <th>Ejemplos</th>
+                </tr>
+                <tr>
+                    <td>Componentes Físicos</td>
+                    <td>Medios de transmisión y conectores</td>
+                    <td>Categorías de cable UTP/STP, conectores RJ-45</td>
+                </tr>
+                <tr>
+                    <td>Codificación de Señal</td>
+                    <td>Cómo se traducen los bits a señales</td>
+                    <td>NRZ, Manchester, PAM5, QAM</td>
+                </tr>
+                <tr>
+                    <td>Método de Señalización</td>
+                    <td>Características de la señal</td>
+                    <td>Niveles de voltaje, frecuencia, sincronización</td>
+                </tr>
+                <tr>
+                    <td>Normativa de Instalación</td>
+                    <td>Prácticas recomendadas para instalación</td>
+                    <td>Longitudes máximas, técnicas de terminación</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section>
+            <h2>Medición y diferenciación del rendimiento del medio físico</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="icon">🚀</div>
+                    <h3 class="card-title">Ancho de Banda</h3>
+                    <div class="card-content">
+                        <p>Capacidad teórica máxima de transmisión. Se mide en Hz para el medio y se traduce a bps para datos.</p>
+                        <p>Ej: Cable Cat 6A (500 MHz, 10 Gbps) vs Cat 5e (100 MHz, 1 Gbps)</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">📈</div>
+                    <h3 class="card-title">Rendimiento (Throughput)</h3>
+                    <div class="card-content">
+                        <p>Velocidad real de transferencia de datos, considerando overhead y errores. Siempre menor al ancho de banda.</p>
+                        <p>Ej: Enlace de 1 Gbps → Throughput ~940 Mbps</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">📉</div>
+                    <h3 class="card-title">Atenuación y Diafonía</h3>
+                    <div class="card-content">
+                        <p><strong>Atenuación:</strong> Pérdida de fuerza de señal (medida en dB). El cobre tiene alta atenuación.</p>
+                        <p><strong>Diafonía:</strong> Interferencia entre cables adyacentes (medida en dB).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Limitaciones del cableado de cobre y mitigación</h2>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Limitación</th>
+                    <th>Descripción</th>
+                    <th>Estrategias de Mitigación</th>
+                </tr>
+                <tr>
+                    <td>Atenuación</td>
+                    <td>Pérdida de señal con la distancia</td>
+                    <td>Respetar longitudes máximas (100m), usar repetidores/switches</td>
+                </tr>
+                <tr>
+                    <td>Diafonía (Crosstalk)</td>
+                    <td>Interferencia entre pares de cables</td>
+                    <td>Cables de categoría superior (Cat 6/6A/8), mejor trenzado, evitar dobleces</td>
+                </tr>
+                <tr>
+                    <td>Interferencia Electromagnética (EMI/RFI)</td>
+                    <td>Ruido de fuentes externas</td>
+                    <td>Blindaje (STP), separar de cableado eléctrico, usar conduits metálicos</td>
+                </tr>
+                <tr>
+                    <td>Susceptibilidad a escuchas</td>
+                    <td>Interceptación de señales electromagnéticas</td>
+                    <td>Cifrado de datos (SSL/TLS, IPsec), blindaje (STP)</td>
+                </tr>
+                <tr>
+                    <td>Corrosión</td>
+                    <td>Oxidación de conectores en ambientes húmedos</td>
+                    <td>Conectores protegidos, selladores dieléctricos</td>
+                </tr>
+            </table>
+        </section>
+        
+        <div class="conclusion">
+            <h2>Conclusión</h2>
+            <p>La capa física es fundamental en las redes de datos, proporcionando la base para la transmisión de información. Comprender su propósito, estándares, formas de medir el rendimiento y limitaciones es esencial para diseñar, implementar y mantener redes eficientes y confiables. La selección adecuada de medios físicos y la aplicación de las técnicas de mitigación apropiadas son cruciales para el rendimiento óptimo de una red.</p>
+        </div>
+        
+        <footer>
+            <p>Diseño inspirado en Canva - Propósito de la Capa Física en Redes de Datos</p>
+            <p>© 2023 - Información sobre Networking y Modelo OSI</p>
+        </footer>
+    </div>
+</body>
+</html>
